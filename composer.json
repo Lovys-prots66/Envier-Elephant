@@ -1,0 +1,11 @@
+{
+    "name": "lovys-prots66/envyphp",
+    "description": "a php env variables loader made in php",
+    "authors": [
+        {
+            "name": "Lovys-prots66",
+            "email": "lovys6027@gmail.com"
+        }
+    ],
+    "require": {}
+}
