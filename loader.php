@@ -1,10 +1,38 @@
 <?php
 
 function loader(string $path = './.env'){
-    if(file_exists(".env")){
+    
+    //check existence of file
+    if(file_exists($path)){
+
+        // open file
         $content = fopen($path, "r");
-        print(fread($content, filesize($path)));
+        // print(fread($content, filesize($path)));
+
+        //initalize array
+        $vars = [];
+
+        // while haven't reached the end of file
+        while(($line = fgets($content)) !== false){
+            // get rid of whitespace chars
+            $line = trim($line);
+            echo $line;
+
+            // only valid vars
+            if(!str_starts_with($line, "#") && str_contains($line, "=") && !empty($line)){
+                $debris = explode('=', $line, 2);
+                
+                $key = trim($debris[0]);
+                $value = trim($debris[1]) ?? '';
+
+                $vars[$key] = $value;
+            }
+        }
+
+        fclose($content);
+
+        return $vars;
     }
 }
 
-loader();
+print_r(loader("./.env"));
