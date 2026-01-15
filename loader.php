@@ -28,13 +28,16 @@ function loader(string $path = './.env'){
                 $value = trim($debris[1]) ?? '';
 
                 $vars[$key] = $value;
+                }
             }
-        }
-
+                
         fclose($content);
-
-        return $vars;
+    
+        foreach($vars as $key => $value):
+            if(!isset($_ENV[$key])){
+                $_ENV[$key] = $value;
+                putenv("$key=$value");
+            }
+        endforeach;
     }
 }
-
-print_r(loader("./.env"));
