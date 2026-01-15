@@ -16,10 +16,12 @@ function loader(string $path = './.env'){
         while(($line = fgets($content)) !== false){
             // get rid of whitespace chars
             $line = trim($line);
-            echo $line;
+            // echo $line;
 
-            // only valid vars
+            // only valid vars; not a comment, empty line or invalid var structure
             if(!str_starts_with($line, "#") && str_contains($line, "=") && !empty($line)){
+                
+                // turn into array to get keys and values
                 $debris = explode('=', $line, 2);
                 
                 $key = trim($debris[0]);
